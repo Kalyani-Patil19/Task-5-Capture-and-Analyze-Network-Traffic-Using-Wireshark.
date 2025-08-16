@@ -1,0 +1,54 @@
+1. What is Wireshark used for?
+:- Wireshark is a free and open-source network protocol analyzer. It captures packets (small pieces of data) that travel over a network and allows you to analyze them in detail.
+   It is used for troubleshooting network problems, analyzing performance, detecting security issues, and learning how protocols work.
+   Example: If a website is loading slowly, Wireshark can show whether the delay is caused by DNS lookup, TCP handshake, or server response.
+
+2. What is a packet?
+:- A packet is the basic unit of data transmitted over a computer network. Instead of sending one large file, data is broken into small packets that travel separately and get reassembled             at the destination.Each packet has two parts: header (source/destination IP, protocol, etc.) and payload (actual data).
+Example: When you send a message, it is split into packets which travel across routers until they reach the other device.
+
+3. How do you filter traffic in Wireshark?
+:-Wireshark provides a display filter bar at the top. You can type filter expressions and press Enter.
+Examples:
+dns → show only DNS packets
+
+tcp → show only TCP packets
+
+ip.addr == 8.8.8.8 → show only packets to/from Google DNS
+
+http.request → show only HTTP requests
+This helps reduce noise and focus only on the protocol or traffic you want to study.
+
+4. What is the difference between TCP and UDP?
+
+:=TCP (Transmission Control Protocol):
+ Connection-oriented (requires a handshake before data transfer).
+ Reliable (guarantees delivery, retransmits lost packets).
+ Used for web browsing (HTTP/HTTPS), emails, file transfers.
+ UDP (User Datagram Protocol):
+ Connectionless (no handshake).
+ Unreliable but faster (no guarantee of delivery).
+ Used for video streaming, online games, VoIP (where speed matters more than reliability).
+
+5. What is a DNS query packet?
+:-A DNS query packet is a request sent by a client (like your browser) to a DNS server asking for the IP address of a domain name.
+
+Example: If you type www.google.com in your browser, your computer sends a DNS query packet asking “what is the IP of www.google.com?”.
+The response packet contains the IP (e.g., 142.250.183.14).
+
+6. How does packet capture help in troubleshooting?
+:-Packet capture gives a real-time view of communication between devices.
+Helps detect where delays or failures occur (DNS lookup, server not responding, packet drops).
+Identifies misconfigurations (wrong IPs, incorrect routing, handshake failures).
+Detects security issues like suspicious traffic, malware communication, or data leaks.
+
+7. What is a protocol in networking?
+:-A protocol is a set of rules that define how data is transmitted and received over a network.
+Protocols specify packet structure, error handling, and communication sequence.
+Examples: TCP, UDP, HTTP, DNS, ICMP, TLS.
+
+8. Can Wireshark decrypt encrypted traffic?
+:-By default, Wireshark cannot decrypt encrypted traffic like HTTPS, TLS, or VPN packets.
+It can only show metadata (IP addresses, handshake info, packet sizes).
+If you have the right decryption keys or certificates, Wireshark can decrypt and show the actual contents.
+Example: Without keys, you will only see encrypted TLS data, but you can still analyze timing, server names, or handshake details.
